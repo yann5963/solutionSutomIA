@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: sutom-bot
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sutom
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  main:
+    web-application-type: none
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: gemma4:e2b
+      embedding:
+        options:
+          model: nomic-embed-text-v2-moe
+
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        table-name: sutom_dictionary
+        initialize-schema: true
+
+logging:
+  level:
+    com.sutom.bot: DEBUG
+    org.springframework.ai: INFO
